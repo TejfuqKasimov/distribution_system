@@ -1,0 +1,7 @@
+.vscode/
+build/
+*.csv
+*.png
+*.txt
+.venv/
+outputs/
