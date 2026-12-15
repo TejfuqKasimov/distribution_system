@@ -353,7 +353,8 @@ void MatVecMult_blocks(int my_rank, int comm_sz,
     }
 
     int* local_res = calloc(local_r, sizeof(int));
-
+    double start_time = MPI_Wtime();
+    
     for (int i = 0; i < local_r; i++) {
         for (int j = 0; j < local_c; j++) {
             local_res[i] +=
@@ -399,8 +400,6 @@ void MatVecMult_blocks(int my_rank, int comm_sz,
         row_res = calloc(local_r, sizeof(int));
 
     MPI_Barrier(cart_comm);
-
-    double start_time = MPI_Wtime();
 
     MPI_Reduce(local_res, row_res, local_r,
         MPI_INT, MPI_SUM, 0, row_comm);
